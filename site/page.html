@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saransh Naik · Resume · {{name}}</title>
+  <meta name="description" content="Resume of Saransh Naik ({{name}}). {{desc}}">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="who">
+      <a class="name" href="../">Saransh Naik</a>
+      <span class="variant">Resume · {{name}}</span>
+    </div>
+    <nav class="switch" aria-label="Resume versions">{{nav}}</nav>
+    <div class="actions">
+      <a class="btn" href="{{pdf}}" target="_blank" rel="noopener">Open PDF</a>
+      <a class="btn primary" href="{{pdf}}" download>Download</a>
+    </div>
+  </header>
+
+  <main class="viewer">
+    <iframe class="pdf" src="{{pdf}}#view=FitH" title="Resume ({{name}}), PDF"></iframe>
+    <a class="png" href="{{pdf}}"><img src="page.png" alt="Resume of Saransh Naik ({{name}}). Tap to open the PDF." width="1700" height="2200"></a>
+  </main>
+
+  <footer class="foot">{{stamp}} · <a href="https://saranshnaik.github.io/portfolio">Portfolio</a></footer>
+</body>
+</html>

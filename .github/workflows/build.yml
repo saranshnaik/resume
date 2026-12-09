@@ -1,0 +1,55 @@
+name: Build resumes and deploy pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # Official TeX Live image (full scheme; includes python3 and ghostscript).
+    container: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Compile PDFs (public build, no phone number)
+        run: sh tools/build.sh public
+
+      - name: Build site
+        run: python3 tools/build_site.py
+
+      - name: Upload PDFs (master included, for download from the run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: resumes-pdf
+          path: out/public/*.pdf
+          if-no-files-found: error
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
