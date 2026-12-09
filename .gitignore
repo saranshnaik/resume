@@ -1,0 +1,19 @@
+# build output
+out/
+_site/
+src/generated/
+
+# LaTeX aux
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+
+# private data: phone number etc. NEVER commit
+private.tex
+
+# never-delete policy
+_Review/
