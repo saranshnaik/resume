@@ -12,7 +12,8 @@ src/generated/
 *.synctex.gz
 *.toc
 
-# private data: phone number etc. NEVER commit
+# private data (phone, private bullets, notes, HOLD section). NEVER commit
+private/
 private.tex
 
 # never-delete policy

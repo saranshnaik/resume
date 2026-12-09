@@ -1,5 +1,8 @@
 """Convert bullets.md (the bullet bank) into LaTeX macros.
 
+Also merges private/bullets.md (git-ignored, same format) when it exists, so local builds
+can use private entries; CI never has it.
+
 Output: src/generated/bank.tex, defining for every entry  \\E@<entry-id>  (its heading)
 and for every bullet  \\B@<bullet-id>  (its text). Resumes use \\Item{entry}{b1, b2}.
 
@@ -15,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "bullets.md"
+PRIVATE = ROOT / "private" / "bullets.md"
 OUT = ROOT / "src" / "generated" / "bank.tex"
 
 ENTRY_RE = re.compile(r"^### `([a-z0-9-]+)` (.+)$")
@@ -119,7 +123,12 @@ def heading(eid: str, e: dict) -> str:
 
 def main() -> int:
     check_only = "--check" in sys.argv
-    entries, bullets, errors = parse(SRC.read_text(encoding="utf-8").splitlines())
+    lines = SRC.read_text(encoding="utf-8").splitlines()
+    if PRIVATE.exists():
+        # "---" closes the last public entry so the private file starts clean.
+        lines += ["---"] + PRIVATE.read_text(encoding="utf-8").splitlines()
+        print("bank: including private/bullets.md")
+    entries, bullets, errors = parse(lines)
     for eid, e in entries.items():
         m = e["meta"]
         need = (["role", "org", "date", "place"] if "role" in m

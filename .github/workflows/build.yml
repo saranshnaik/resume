@@ -27,11 +27,15 @@ jobs:
       - name: Build site
         run: python3 tools/build_site.py
 
-      - name: Upload PDFs (master included, for download from the run)
+      # Variants only: the master is never uploaded (it stays local).
+      - name: Upload variant PDFs
         uses: actions/upload-artifact@v4
         with:
           name: resumes-pdf
-          path: out/public/*.pdf
+          path: |
+            out/public/ml.pdf
+            out/public/sde.pdf
+            out/public/security.pdf
           if-no-files-found: error
 
       - name: Upload Pages artifact

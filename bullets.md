@@ -10,9 +10,11 @@ reference IDs (`\B{id}`), never bullet text. Edit a bullet here, and every resum
 - Entry metadata: one line `> key: value | key: value`.
   Jobs: `role`, `org`, `date`, `place`. Projects: `tech`, `link`, `date`, optional `note`.
 - Bullet: ``- `bullet-id` [tags] text``. One line per bullet.
-- Tags are hints for choosing: `ml`, `sde`, `sec`; `master` = master resume only; `hold` = do not use anywhere.
+- Tags are hints for choosing: `ml`, `sde`, `sec`; `master` = master resume only; `hold` = do not use anywhere (private bank only).
 - Text: plain text, `**bold**` allowed. `%`, `&`, `#`, `_`, `<`, `>`, `~`, `→`, `×`, `ε`, `≥` are converted for LaTeX.
-- Lines starting `> todo:` / `> source:` are notes for you; they are not printed.
+- Lines starting `> source:` (and `> todo:` / `> note:`) are notes; they are not printed.
+- Private entries and internal notes live in `private/bullets.md` and `private/notes.md` (git-ignored, local only).
+  Local builds merge `private/bullets.md`; CI never sees it, so variants must only use public IDs.
 
 Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/IIITV_Resume_Nov26.pdf`,
 **README** = that repo's README (read 2026-12-09). Numbers come only from these or from you.
@@ -32,7 +34,6 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 - `ib-stack` [sde] Containerized 5 services (Next.js, FastAPI, PostgreSQL, Ollama, model init) with Docker Compose; Alembic migrations
 - `ib-transcribe` [ml] Transcribed audio, video and URL inputs with Faster-Whisper, chunking long transcripts for a local LLM
 - `ib-scrape` [ml] Created a dataset for an internal project by scraping and processing data from eight websites
-> todo: ib-scrape: how many rows/records? (not answered yet)
 
 ### `ta` Teaching Assistant
 > role: Teaching Assistant – Basic Electronics II & Digital Logic Design | org: IIIT Vadodara | date: Jan 2026 – Nov 2026 | place: Gujarat, India
@@ -95,9 +96,7 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 
 ### `mis` GPS Trip Distance & Billing Engine
 > tech: Java 21, Spring Boot, PostgreSQL | link: https://github.com/saranshnaik/MISDistanceReconstruction | date: Nov 2026
-> note: hiring case study. Do NOT name the company on a resume; never list as experience.
 > source: MISDistanceReconstruction README
-> todo: confirm the assignment terms allow a public repo; if not, make it private and drop the link.
 
 - `mis-engine` [sde] Built a billing engine that rebuilds billable kilometres from noisy GPS pings, recording the rule behind every segment
 - `mis-bench` [sde] Processed **10,000 trips** (~1,500 pings each) at **6,627 trips/s** on 16 threads; totals match 1-thread runs to the mm
@@ -109,7 +108,6 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 ### `presenceai` PresenceAI – Adaptive Phubbing Detection
 > tech: Kotlin, Android, Gemini API | link: https://github.com/saranshnaik/presenceai | date: Mar 2026
 > source: Dec26, IIITV, presenceai README
-> todo: dataset size (filename says 56k; not confirmed); README notes 3 of 68 unit tests fail, so no test count is claimed.
 
 - `pai-lr` [ml,sde] Built an Android app tracking usage and notification signals, with **online logistic regression** estimating user state
 - `pai-bandit` [ml] Picked nudge strategies with an **ε-greedy multi-armed bandit**; Gemini personalizes nudges, feedback drives learning
@@ -119,7 +117,6 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 ### `rag` RAG-Powered Document Q&A System
 > tech: Python, LangChain, Ollama, ChromaDB | link: https://github.com/saranshnaik/ragproject | date: Jun 2026
 > source: Dec26, IIITV, ragproject README
-> todo: no evaluation numbers. Dec26/IIITV say sources are shown; README says sources are retrieved but not displayed in the chat UI. Wording below says "retrieval" only.
 
 - `rag-pipeline` [ml] Built an end-to-end **RAG** pipeline for PDFs: ingestion, chunking, embeddings, ChromaDB, local-LLM answers
 - `rag-arch` [ml,sde] Designed a modular ingestion/retrieval/generation architecture with source-document retrieval for transparency
@@ -129,7 +126,6 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 ### `minidocker` MiniDocker – Lightweight Container Runtime
 > tech: C, Linux, Namespaces | link: https://github.com/saranshnaik/sem5-os-project | date: Nov 2025
 > source: Dec26, IIITV, sem5-os-project README
-> todo: Dec26 mentions pivot_root; README shows chroot only. Bullets use chroot.
 
 - `md-runtime` [sde,sec] Built a container runtime from scratch in ~400 lines of **C** with Docker-like build, run and images commands
 - `md-ns` [sde,sec] Isolated processes with Linux **PID, mount and UTS namespaces** via clone() and chroot into the image root
@@ -138,11 +134,9 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 ### `alumni` Alumni Connect Portal
 > tech: Next.js, React, MySQL, JWT | link: https://github.com/saranshnaik/sem4-se-project | date: Apr 2025
 > source: Dec26, sem4-se-project README
-> todo: Dec26 lists FastAPI + real-time WebSocket messaging; the repo shows Next.js API routes + MySQL and no WebSockets. Confirm before using the Dec26 wording (`alumni-dec26`).
 
 - `alumni-platform` [sde] Built a full-stack alumni–student–faculty portal (profiles, posts, events, messages, reports) on a 7-table MySQL schema
 - `alumni-rbac` [sde,sec] Implemented **role-based access** for 4 roles with admin-approved sign-ups, bcrypt passwords and JWT cookies
-- `alumni-dec26` [master] Built a full-stack alumni–student mentorship platform with real-time WebSocket messaging, posts, and profiles
 
 ### `tutorconnect` TutorConnect
 > tech: Next.js, MySQL, JWT | link: https://github.com/saranshnaik/sem4-dbms-project | date: Apr 2025
@@ -183,7 +177,6 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 
 ### `vizparts` CAD vs Real – Part Presence Check
 > tech: Python, DINOv2 | link: https://github.com/saranshnaik/VizExpertsSubmission | date: Dec 2026
-> note: hiring assignment. Master only; do not name the company.
 > source: VizExpertsSubmission README
 
 - `viz-result` [master] Detected missing parts from CAD references using DINOv2 features and an ensemble of 5 small classifiers: 59 of 64 part checks correct across 5 photos
@@ -205,14 +198,6 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 > source: portfolio README
 
 - `pf-core` [master] Built a portfolio with a password-protected admin panel editing SQLite-backed content, exported as a static site to GitHub Pages
-
-### `codealert` CodeAlert
-> tech: Kotlin, Jetpack Compose, Room, Firebase | link: none (private) | date: Nov 2026
-> note: HOLD. Not to be used anywhere until published. Master resume only, in the HOLD section.
-> source: read-only look at the private CodeAlert repo (file names only)
-
-- `ca-core` [hold] Built an Android app that tracks Codeforces, LeetCode, AtCoder and CodeChef contests and schedules exact alarms before they start
-- `ca-net` [hold] Hardened networking with retry, circuit-breaker and rate-limiter layers, input sanitization and a migrated Room database
 
 ---
 

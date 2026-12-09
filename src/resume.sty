@@ -19,9 +19,9 @@
 \setlength{\tabcolsep}{0pt}
 \urlstyle{same}
 
-% Private data (phone): only when built with \def\UsePrivate{} and private.tex exists.
+% Private data (phone): only when built with \def\UsePrivate{} and private/phone.tex exists.
 \ifdefined\UsePrivate
-  \InputIfFileExists{private.tex}{}{\PackageWarning{resume}{UsePrivate set but private.tex missing}}
+  \InputIfFileExists{private/phone.tex}{}{\PackageWarning{resume}{UsePrivate set but private/phone.tex missing}}
 \fi
 
 % ---------- sections ----------
