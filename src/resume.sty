@@ -1,0 +1,104 @@
+% Shared resume style (look of Saransh_Resume_Dec26.pdf).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{resume}[2026/12/09 Resume style]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage[letterpaper,margin=0.5in,top=0.4in,bottom=0.4in]{geometry}
+\RequirePackage{titlesec}
+\RequirePackage[shortlabels]{enumitem}
+\RequirePackage{xcolor}
+\RequirePackage{etoolbox}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{array}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright
+\raggedbottom
+\setlength{\tabcolsep}{0pt}
+\urlstyle{same}
+
+% Private data (phone): only when built with \def\UsePrivate{} and private.tex exists.
+\ifdefined\UsePrivate
+  \InputIfFileExists{private.tex}{}{\PackageWarning{resume}{UsePrivate set but private.tex missing}}
+\fi
+
+% ---------- sections ----------
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{-2pt}\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+
+% ---------- header ----------
+% \ResumeHeader{tagline}
+\newcommand{\ResumeHeader}[1]{%
+  \begin{center}
+    {\fontsize{24}{26}\selectfont\scshape Saransh Sarang Naik}\\[3pt]
+    \small #1\\[1pt]
+    \ifdefined\ResumePhone\ResumePhone\ $|$\ \fi
+    \href{mailto:saransh.naik14@gmail.com}{\underline{saransh.naik14@gmail.com}}\ $|$\
+    \href{https://linkedin.com/in/saranshnaik14}{\underline{linkedin.com/in/saranshnaik14}}\ $|$\
+    \href{https://github.com/saranshnaik}{\underline{github.com/saranshnaik}}\ $|$\
+    \href{https://saranshnaik.github.io/portfolio}{\underline{saranshnaik.github.io/portfolio}}
+  \end{center}
+  \vspace{-12pt}}
+
+% ---------- entry headings (called from the generated bank) ----------
+\newcommand{\TwoCol}[2]{%
+  \par\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}#1 & #2\end{tabular*}\par}
+
+% role, date, org, place
+\newcommand{\JobHeading}[4]{%
+  \TwoCol{\textbf{#1}}{\textbf{#2}}%
+  \TwoCol{\small\textit{#3}}{\small\textit{#4}}}
+
+% title, tech, link (may be empty), date
+\newcommand{\ProjectHeading}[4]{%
+  \TwoCol{\textbf{#1}\ $|$\ {\small #2}%
+    \ifstrempty{#3}{}{\ $|$\ \href{#3}{\small\underline{GitHub}}}}{\textbf{#4}}}
+
+% title, venue
+\newcommand{\PubHeading}[2]{%
+  \TwoCol{\small\textit{#1}}{\textbf{#2}}}
+
+% ---------- bullets ----------
+\newlist{bullets}{itemize}{1}
+\setlist[bullets]{label=--,leftmargin=1.6em,labelsep=0.5em,nosep,topsep=0pt,before=\small}
+\newlist{plainbullets}{itemize}{1}
+\setlist[plainbullets]{label={},leftmargin=0.6em,nosep,topsep=0pt,before=\small}
+
+\newlength{\EntryGap}\setlength{\EntryGap}{3pt}
+
+% \B{bullet-id}: one item from the bank
+\newcommand{\B}[1]{%
+  \ifcsname B@#1\endcsname
+    \item \csname B@#1\endcsname
+  \else
+    \PackageError{resume}{Unknown bullet id '#1' (check bullets.md)}{}%
+  \fi}
+
+\newcommand{\EntryHead}[1]{%
+  \ifcsname E@#1\endcsname
+    \csname E@#1\endcsname
+  \else
+    \PackageError{resume}{Unknown entry id '#1' (check bullets.md)}{}%
+  \fi}
+
+% \Item{entry-id}{b1, b2, ...}: heading + chosen bullets
+\newcommand{\Item}[2]{%
+  \EntryHead{#1}%
+  \ifstrempty{#2}{}{\begin{bullets}\forcsvlist{\B}{#2}\end{bullets}}%
+  \par\vspace{\EntryGap}}
+
+% \Plain{b1, b2, ...}: bullets without heading or dash (achievements)
+\newcommand{\Plain}[1]{%
+  \begin{plainbullets}\forcsvlist{\B}{#1}\end{plainbullets}\par}
+
+% \Skill{Label}{items}
+\newcommand{\Skill}[2]{\item \textbf{#1:} #2}
+\newenvironment{skills}{\begin{plainbullets}}{\end{plainbullets}\par}
+
+% Page count marker, read by tools/build.sh (variants must be 1 page).
+\AtEndDocument{\clearpage\typeout{}\typeout{RESUME-PAGES: \the\numexpr\value{page}-1\relax}}
+
+\input{src/generated/bank.tex}
+\endinput
