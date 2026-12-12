@@ -1,20 +1,26 @@
-# build output
-out/
-_site/
-src/generated/
+# Allowlist: ignore everything, then re-include only what is in the repo.
+/*
+!/.gitattributes
+!/.github/
+/.github/*
+!/.github/workflows/
+!/.gitignore
+!/bullets.md
+!/master.tex
+!/private.example.tex
+!/README.md
+!/site/
+!/src/
+!/tools/
+!/variants/
 
-# LaTeX aux
+# Generated inside the allowed folders
+__pycache__/
+*.py[cod]
+
+# Misc junk inside allowed folders
+.DS_Store
+Thumbs.db
+src/generated/
 *.aux
 *.log
-*.out
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-*.toc
-
-# private data (phone, private bullets, notes, HOLD section). NEVER commit
-private/
-private.tex
-
-# never-delete policy
-_Review/
