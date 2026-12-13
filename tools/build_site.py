@@ -1,4 +1,4 @@
-"""Build the GitHub Pages site from out/public/*.pdf into _site/.
+"""Build the GitHub Pages site from out/pdf/*.pdf into _site/.
 
 _site/index.html                  links to the 3 variants
 _site/<slug>/index.html           one live page per variant (PDF embed + PNG for phones)
@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PDF_DIR = ROOT / "out" / "public"
+PDF_DIR = ROOT / "out" / "pdf"
 SITE = ROOT / "_site"
 TEMPLATES = ROOT / "site"
 

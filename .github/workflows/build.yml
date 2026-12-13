@@ -21,8 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Compile PDFs (public build, no phone number)
-        run: sh tools/build.sh public
+      - name: Compile PDFs (fails if a variant is not 1 page)
+        run: sh tools/build.sh
 
       - name: Build site
         run: python3 tools/build_site.py
@@ -33,10 +33,10 @@ jobs:
         with:
           name: resumes-pdf
           path: |
-            out/public/ml.pdf
-            out/public/sde.pdf
-            out/public/security.pdf
-            out/public/iiitv.pdf
+            out/pdf/ml.pdf
+            out/pdf/sde.pdf
+            out/pdf/security.pdf
+            out/pdf/iiitv.pdf
           if-no-files-found: error
 
       - name: Upload Pages artifact

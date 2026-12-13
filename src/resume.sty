@@ -19,11 +19,6 @@
 \setlength{\tabcolsep}{0pt}
 \urlstyle{same}
 
-% Private data (phone): only when built with \def\UsePrivate{} and private/phone.tex exists.
-\ifdefined\UsePrivate
-  \InputIfFileExists{private/phone.tex}{}{\PackageWarning{resume}{UsePrivate set but private/phone.tex missing}}
-\fi
-
 % ---------- sections ----------
 \titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{-2pt}\titlerule]
 \titlespacing*{\section}{0pt}{6pt}{3pt}
@@ -34,8 +29,8 @@
   \begin{center}
     {\fontsize{24}{26}\selectfont\scshape Saransh Sarang Naik}\\[3pt]
     \small #1\\[1pt]
-    \ifdefined\ResumePhone\ResumePhone\ $|$\ \fi
-    \href{mailto:saransh.naik14@gmail.com}{\underline{saransh.naik14@gmail.com}}\ $|$\
+    \href{tel:+917559184040}{+91 7559184040}\ $|$\
+    \href{mailto:saransh.naik14@gmail.com}{\underline{saransh.naik14@gmail.com}}\\[1pt]
     \href{https://linkedin.com/in/saranshnaik14}{\underline{linkedin.com/in/saranshnaik14}}\ $|$\
     \href{https://github.com/saranshnaik}{\underline{github.com/saranshnaik}}\ $|$\
     \href{https://saranshnaik.github.io/portfolio}{\underline{saranshnaik.github.io/portfolio}}
