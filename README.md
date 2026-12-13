@@ -8,6 +8,7 @@ compiled by GitHub Actions in the official TeX Live Docker image and published t
 | [ML / AI](https://saranshnaik.github.io/resume/ml/) | [PDF](https://saranshnaik.github.io/resume/pdf/Saransh_Naik_Resume_ML.pdf) |
 | [Software Engineering](https://saranshnaik.github.io/resume/sde/) | [PDF](https://saranshnaik.github.io/resume/pdf/Saransh_Naik_Resume_SDE.pdf) |
 | [Security & Privacy](https://saranshnaik.github.io/resume/security/) | [PDF](https://saranshnaik.github.io/resume/pdf/Saransh_Naik_Resume_Security.pdf) |
+| [Institute format (IIIT Vadodara)](https://saranshnaik.github.io/resume/iiitv/) | [PDF](https://saranshnaik.github.io/resume/pdf/Saransh_Naik_Resume_IIITV.pdf) |
 
 ## How it fits together
 
@@ -25,6 +26,7 @@ site/ templates ──tools/build_site.py (gs renders PNGs)──►  _site/ ─
 - **Resumes contain no bullet text.** They pick entries and bullets by ID: `\Item{mis}{mis-engine, mis-bench}`.
 - **Master** (`master.tex`) has everything public in the bank. It is built (to catch errors) but never published or uploaded; local builds add private sections from `private/`.
 - **Variants** must be exactly one page; the build fails otherwise.
+- **`variants/iiitv.tex`** uses the institute's fixed template (preamble unchanged) for SDE + AI/ML roles. A small hook after the preamble loads the bank; bullets use `iiitv`-tagged IDs. The logo is `public/institute_logo.png`.
 
 ## Build locally (Docker)
 

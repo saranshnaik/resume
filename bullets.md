@@ -10,7 +10,7 @@ reference IDs (`\B{id}`), never bullet text. Edit a bullet here, and every resum
 - Entry metadata: one line `> key: value | key: value`.
   Jobs: `role`, `org`, `date`, `place`. Projects: `tech`, `link`, `date`, optional `note`.
 - Bullet: ``- `bullet-id` [tags] text``. One line per bullet.
-- Tags are hints for choosing: `ml`, `sde`, `sec`; `master` = master resume only; `hold` = do not use anywhere (private bank only).
+- Tags are hints for choosing: `ml`, `sde`, `sec`; `iiitv` = short wording for the institute-format resume; `master` = master resume only; `hold` = do not use anywhere (private bank only).
 - Text: plain text, `**bold**` allowed. `%`, `&`, `#`, `_`, `<`, `>`, `~`, `→`, `×`, `ε`, `≥` are converted for LaTeX.
 - Lines starting `> source:` (and `> todo:` / `> note:`) are notes; they are not printed.
 - Private entries and internal notes live in `private/bullets.md` and `private/notes.md` (git-ignored, local only).
@@ -34,6 +34,9 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 - `ib-stack` [sde] Containerized 5 services (Next.js, FastAPI, PostgreSQL, Ollama, model init) with Docker Compose; Alembic migrations
 - `ib-transcribe` [ml] Transcribed audio, video and URL inputs with Faster-Whisper, chunking long transcripts for a local LLM
 - `ib-scrape` [ml] Created a dataset for an internal project by scraping and processing data from eight websites
+- `ib-system-iiitv` [iiitv] Built an AI meeting assistant (**FastAPI, Next.js, Ollama**) processing a 45-min meeting in ~5 min locally.
+- `ib-agents-iiitv` [iiitv] Designed a **four-agent pipeline** verifying each action item 3 times, cutting false positives from 5 to 0 in 4 meetings.
+- `ib-ui-iiitv` [iiitv] Real-time **WebSocket** status (<300 ms) with an optimistic UI; admin dashboard for **prompt versioning**.
 
 ### `ta` Teaching Assistant
 > role: Teaching Assistant – Basic Electronics II & Digital Logic Design | org: IIIT Vadodara | date: Jan 2026 – Nov 2026 | place: Gujarat, India
@@ -41,12 +44,14 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 
 - `ta-labs` [ml,sde,sec] Assisted 130+ students during electronics lab sessions with circuit analysis, debugging, and experiments
 - `ta-assess` [master] Supported a class of 130+ students with laboratory work, quizzes, presentations, and lab examinations
+- `ta-iiitv` [iiitv] Assisted a class of **130+ students** with laboratory work, quizzes, presentations, and lab examinations.
 
 ### `beats` Beats Dance Club
 > role: Secretary & Joint Secretary | org: Beats Dance Club, IIIT Vadodara | date: Aug 2024 – Jul 2026 | place: Gujarat, India
 > source: IIITV
 
 - `beats-event` [master] Organized Nrityakala 2k25 & 2k26, the flagship event of the annual cultural fest Stavya
+- `beats-iiitv` [iiitv] Organized **Nrityakala 2k25 & 2k26**, the flagship event of the annual cultural fest Stavya.
 
 ---
 
@@ -72,6 +77,8 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 - `adlp-pipeline` [ml,sec] Built a query sanitization pipeline that strips sensitive data and rephrases flagged queries before they reach the LLM
 - `adlp-sim` [ml,sec] Kept responses to sanitized queries above **0.70 cosine similarity** to responses on the original queries, preserving intent
 - `adlp-docker` [sde,sec] Packaged as a non-root, CPU-only Flask/gunicorn container with the 231 MB model mounted at runtime (never baked in) and a CI smoke test
+- `adlp-acc-iiitv` [iiitv] Banking chatbot that redacts PII from queries via a **fine-tuned t5-small**; **89.3% PII detection accuracy**.
+- `adlp-sim-iiitv` [iiitv] Answers to sanitized queries kept **>0.70 cosine similarity** to answers on the originals, preserving utility.
 
 ### `mlpipeline` Churn Prediction ML Pipeline
 > tech: scikit-learn, MLflow, FastAPI, Next.js | link: https://github.com/saranshnaik/MLPipeline | date: Nov 2026
@@ -82,6 +89,7 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 - `mlp-api` [sde,sec] Served predictions via **FastAPI** with strict validation (trained categories, numeric ranges, no unknown fields)
 - `mlp-ci` [ml,sde] Wrote **37 offline tests** and GitHub Actions CI (tests, lint, build); deployed free-tier on Render, Vercel and DagsHub
 - `mlp-sec` [sec] Replaced pickle with safe **skops** serialization and kept secrets and model weights out of the Docker image
+- `mlp-iiitv` [iiitv] Churn model on **7,043 customers** (**0.854 ROC-AUC**); MLflow auto-promotion, **FastAPI** serving, **37 tests** + CI.
 
 ### `rl` Warehouse Robot RL Agent
 > tech: PyTorch, Gymnasium, Stable Baselines3 | link: https://github.com/saranshnaik/RLProject | date: Nov 2026
@@ -93,6 +101,7 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 - `rl-ablate` [ml] Ablations: action masking is essential (0% success without it); the curriculum lifts success from 57% to 99%
 - `rl-hack` [ml,sec] Reproduced **reward hacking** with a deliberately hackable shaping mode: at a 10× bonus, agents farmed reward and delivered nothing (0% success)
 - `rl-optuna` [ml] Ran 27 **Optuna** trials (99% vs 12% held-out success over defaults on a small setting); reported IQM with bootstrap CIs in a 5-page Streamlit dashboard
+- `rl-iiitv` [iiitv] **MaskablePPO** agent with curriculum reaches **99–100% success** on unseen layouts (0.93 efficiency vs 0.89 greedy).
 
 ### `mis` GPS Trip Distance & Billing Engine
 > tech: Java 21, Spring Boot, PostgreSQL | link: https://github.com/saranshnaik/MISDistanceReconstruction | date: Nov 2026
@@ -104,6 +113,7 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 - `mis-resilience` [sde] Added a circuit breaker with degraded mode and auto-recompute; a failure-injection test kills the provider mid-run
 - `mis-sec` [sec,sde] Enforced **tenant isolation** with signed tokens and roles, tested against forged/expired tokens; no PII in errors or logs
 - `mis-tests` [sde,sec] Wrote **240 tests**, including concurrency tests (16 threads on one cache entry, 20 on one breaker probe)
+- `mis-iiitv` [iiitv] Rebuilds billable km from noisy GPS pings at **6,627 trips/s**; caching cut routing calls by **99.8%**; **240 tests**.
 
 ### `presenceai` PresenceAI – Adaptive Phubbing Detection
 > tech: Kotlin, Android, Gemini API | link: https://github.com/saranshnaik/presenceai | date: Mar 2026
@@ -130,6 +140,7 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 - `md-runtime` [sde,sec] Built a container runtime from scratch in ~400 lines of **C** with Docker-like build, run and images commands
 - `md-ns` [sde,sec] Isolated processes with Linux **PID, mount and UTS namespaces** via clone() and chroot into the image root
 - `md-build` [sde] Built images from minimal Dockerfiles by compiling static binaries; containers run as PID 1 with a custom hostname
+- `md-iiitv` [iiitv] ~400-line C container runtime isolating processes with **PID, mount, UTS namespaces** and chroot.
 
 ### `alumni` Alumni Connect Portal
 > tech: Next.js, React, MySQL, JWT | link: https://github.com/saranshnaik/sem4-se-project | date: Apr 2025
@@ -208,3 +219,4 @@ Sources: **Dec26** = `resumes/Saransh_Resume_Dec26.pdf`, **IIITV** = `resumes/II
 
 - `ach-hackcrux` [ml,sde,sec] **HackCrux 2026:** Ranked in the Top 10 out of 100+ teams in a 36-hour hackathon with PresenceAI
 - `ach-nvidia` [ml,sde,sec] **NVIDIA:** Fundamentals of Deep Learning Certification (Oct 2025)
+- `ach-hackcrux-iiitv` [iiitv] **Top 10** among 100+ teams in **HackCrux 2026** held at LNMIIT, Jaipur in March 2026, with PresenceAI.

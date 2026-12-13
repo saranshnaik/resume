@@ -36,6 +36,7 @@ jobs:
             out/public/ml.pdf
             out/public/sde.pdf
             out/public/security.pdf
+            out/public/iiitv.pdf
           if-no-files-found: error
 
       - name: Upload Pages artifact

@@ -8,7 +8,7 @@ MODE=${1:-public}
 case "$MODE" in public|private) ;; *) echo "usage: build.sh [public|private]" >&2; exit 2 ;; esac
 OUT="out/$MODE"
 mkdir -p "$OUT"
-export TEXINPUTS=".:./src//:"
+export TEXINPUTS=".:./src//:./public//:"
 
 python3 tools/build_bank.py
 
@@ -18,7 +18,7 @@ if [ "$MODE" = private ]; then
   PRETEX='\def\UsePrivate{}'
 fi
 
-for f in master.tex variants/ml.tex variants/sde.tex variants/security.tex; do
+for f in master.tex variants/ml.tex variants/sde.tex variants/security.tex variants/iiitv.tex; do
   echo "== $f"
   latexmk -pdf -interaction=nonstopmode -halt-on-error -silent \
     -outdir="$OUT" -usepretex="$PRETEX" "$f" >/dev/null || {
@@ -27,7 +27,7 @@ done
 
 # Checks: every variant exactly 1 page; report overfull boxes.
 status=0
-for v in ml sde security; do
+for v in ml sde security iiitv; do
   pages=$(sed -n 's/^RESUME-PAGES: \([0-9]*\)$/\1/p' "$OUT/$v.log" | tail -n 1)
   echo "$v: ${pages:-?} page(s)"
   if [ "$pages" != 1 ]; then echo "ERROR: $v.tex must be exactly 1 page" >&2; status=1; fi

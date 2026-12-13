@@ -29,6 +29,8 @@ VARIANTS = [
     ("sde", "sde.pdf", "Software Engineering", "SDE", "Backend, systems and full-stack engineering."),
     ("security", "security.pdf", "Security & Privacy", "Security",
      "Privacy-preserving ML, LLM data-leakage prevention and secure engineering."),
+    ("iiitv", "iiitv.pdf", "Institute format", "IIITV",
+     "IIIT Vadodara placement format, covering SDE and AI/ML roles."),
 ]
 
 

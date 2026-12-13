@@ -1,0 +1,240 @@
+% IIIT Vadodara institute format (SDE + AI/ML), 1 page. Format is fixed by the institute: do not edit the preamble.
+%-------------------------
+% Resume Template in LaTeX
+% General Template
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+  \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \textbf{\small #2} \\
+    \textit{\small#3} & \textit{\small #4} \\
+  \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+  \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+    \small#1 & \textbf{\small #2}\\
+  \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=2pt, parsep=0pt, topsep=4pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% ---- Repo hook (not part of the institute format): bullet text comes from bullets.md ----
+\input{src/generated/bank.tex}
+\newcommand{\BI}[1]{\resumeItem{\csname B@#1\endcsname}}
+\newcommand{\BIlink}[2]{\resumeItem{\csname B@#1\endcsname\ \href{#2}{\underline{GitHub}}}}
+% Page-count marker read by tools/build.sh (must be 1 page).
+\AtEndDocument{\clearpage\typeout{}\typeout{RESUME-PAGES: \the\numexpr\value{page}-1\relax}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{minipage}[c]{0.18\textwidth}
+  % Replace 'institute_logo.png' with your actual institute logo file
+  \includegraphics[width=\linewidth, height=3cm, keepaspectratio]{institute_logo.png}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.78\textwidth}
+  \raggedright
+  {\large \scshape \textbf{Indian Institute of Information Technology Vadodara}} \\[4pt]
+  {\normalsize \scshape \textbf{Saransh Sarang Naik}}
+\end{minipage}
+
+\vspace{6pt}
+\noindent\rule{\textwidth}{0.6pt}
+\vspace{-6pt}
+
+\vspace{-10pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Indian Institute of Information Technology Vadodara}{Aug 2023 -- May 2027}
+    {B.Tech in Computer Science and Engineering \quad \textbf{CPI: 8.67}}{Gujarat, India}
+
+  \resumeSubheading
+    {Delhi Public School Pune}{Apr 2020 -- Mar 2022}
+    {Class XII (Higher Secondary) -- CBSE \quad \textbf{Percentage: 92.60\%}}{Pune, Maharashtra, India}
+
+  \resumeSubheading
+    {Delhi Public School Pune}{Apr 2011 -- Mar 2020}
+    {Class X (Secondary) -- CBSE \quad \textbf{Percentage: 93.50\%}}{Pune, Maharashtra, India}
+
+\resumeSubHeadingListEnd
+\vspace{-4pt}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {\href{https://infobeans.ai/}{InfoBeans Technologies Ltd.}}{May 2026 -- Jun 2026}
+    {Python - AI/ML Intern}{Internship, Pune, MH}
+    \resumeItemListStart
+      \BIlink{ib-system-iiitv}{https://github.com/saranshnaik/MeetingSummarizer}
+      \BI{ib-agents-iiitv}
+      \BI{ib-ui-iiitv}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-12pt}
+
+%-----------PUBLICATIONS-----------
+\section{Publications}
+\resumeSubHeadingListStart
+  \resumeProjectHeading
+    {\textit{User-Driven Query Sanitisation for Interactive Chatbots using Fine-Tuned Sequence-to-Sequence Models} \\ (scheduled for publishing in January, 2027)}{ETTIS 2026}
+\resumeSubHeadingListEnd
+\vspace{-6pt}
+
+%-----------PROJECTS-----------
+\section{Projects}
+\vspace{-5pt}
+\resumeSubHeadingListStart
+
+  \resumeProjectHeading
+    {\textbf{Accidental Data Leakage Prevention} $|$ \emph{Flask, T5 Transformers} $|$ \href{https://github.com/saranshnaik/sem5-design-project}{GitHub}}{Nov 2025}
+    \resumeItemListStart
+      \BI{adlp-acc-iiitv}
+      \BI{adlp-sim-iiitv}
+    \resumeItemListEnd
+  \vspace{-16pt}
+
+  \resumeProjectHeading
+    {\textbf{GPS Trip Distance \& Billing Engine} $|$ \emph{Java 21, Spring Boot, PostgreSQL} $|$ \href{https://github.com/saranshnaik/MISDistanceReconstruction}{GitHub}}{Nov 2026}
+    \resumeItemListStart
+      \BI{mis-iiitv}
+    \resumeItemListEnd
+  \vspace{-16pt}
+
+  \resumeProjectHeading
+    {\textbf{Churn Prediction ML Pipeline} $|$ \emph{scikit-learn, MLflow, FastAPI, Next.js} $|$ \href{https://github.com/saranshnaik/MLPipeline}{GitHub}}{Nov 2026}
+    \resumeItemListStart
+      \BI{mlp-iiitv}
+    \resumeItemListEnd
+  \vspace{-16pt}
+
+  \resumeProjectHeading
+    {\textbf{Warehouse Robot RL Agent} $|$ \emph{PyTorch, Gymnasium, Stable Baselines3} $|$ \href{https://github.com/saranshnaik/RLProject}{GitHub}}{Nov 2026}
+    \resumeItemListStart
+      \BI{rl-iiitv}
+    \resumeItemListEnd
+  \vspace{-16pt}
+
+  \resumeProjectHeading
+    {\textbf{MiniDocker -- Lightweight Container Runtime} $|$ \emph{C, Linux, Make} $|$ \href{https://github.com/saranshnaik/sem5-os-project}{GitHub}}{Nov 2025}
+    \resumeItemListStart
+      \BI{md-iiitv}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-14pt}
+
+%-----------ACHIEVEMENTS-----------
+\section{Achievements}
+  \resumeItemListStart
+    \BI{ach-hackcrux-iiitv}
+  \resumeItemListEnd
+\vspace{-5pt}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+  \resumeItemListStart
+    \resumeItem{\textbf{Languages}: Python, Java, C, C++, Kotlin (Android), JavaScript, TypeScript, SQL.}
+    \resumeItem{\textbf{Frameworks \& Libraries}: PyTorch, scikit-learn, HF Transformers, LangChain, FastAPI, Spring Boot, Next.js.}
+    \resumeItem{\textbf{Databases \& Tools}: PostgreSQL, MySQL, MongoDB, ChromaDB, Git, Docker, MLflow, Ollama, Linux, Azure.}
+    \resumeItem{\textbf{Core CS}: Data Structures \& Algorithms, Operating Systems, DBMS, Computer Networks.}
+  \resumeItemListEnd
+\vspace{-5pt}
+
+%-----------VOLUNTEERING-----------
+\section{Volunteering/Administrative Role}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Teaching Assistant}{Jan 2026 -- Nov 2026}
+    {Basic Electronics II \& Digital Logic Design}{IIIT Vadodara}
+    \resumeItemListStart
+      \BI{ta-iiitv}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Beats Dance Club}{Aug 2024 -- Jul 2026}
+    {Secretary \& Joint Secretary}{IIIT Vadodara}
+    \resumeItemListStart
+      \BI{beats-iiitv}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\end{document}

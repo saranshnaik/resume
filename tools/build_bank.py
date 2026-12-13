@@ -24,7 +24,7 @@ OUT = ROOT / "src" / "generated" / "bank.tex"
 ENTRY_RE = re.compile(r"^### `([a-z0-9-]+)` (.+)$")
 BULLET_RE = re.compile(r"^- `([a-z0-9-]+)` \[([a-z,]+)\] (.+)$")
 META_RE = re.compile(r"^> ([a-z]+): (.*)$")
-KNOWN_TAGS = {"ml", "sde", "sec", "master", "hold"}
+KNOWN_TAGS = {"ml", "sde", "sec", "iiitv", "master", "hold"}
 NOTE_KEYS = {"source", "todo", "note"}
 
 # Order matters: backslash first, then the rest.
